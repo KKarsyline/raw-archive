@@ -1,0 +1,57 @@
+/* Raw Archive 引用来源卡片样式（暗色主题参考） */
+
+.ra-sources {
+  margin-top: 8px;
+  border-top: 1px solid var(--border, #2a2a2a);
+  padding-top: 6px;
+}
+
+.ra-sources-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-dim, #888);
+  cursor: pointer;
+  padding: 4px 0;
+  background: none;
+  border: none;
+  transition: color 0.1s;
+}
+.ra-sources-toggle:hover {
+  color: var(--text, #e8e8e8);
+}
+
+.ra-sources-icon {
+  font-size: 10px;
+  width: 12px;
+  text-align: center;
+}
+
+.ra-sources-list {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ra-source-card {
+  padding: 8px 10px;
+  background: var(--bg, #0a0a0a);
+  border: 1px solid var(--border, #2a2a2a);
+  border-radius: 8px;
+}
+
+.ra-source-time {
+  font-size: 11px;
+  color: var(--text-dim, #888);
+  margin-bottom: 4px;
+}
+
+.ra-source-text {
+  font-size: 13px;
+  color: var(--text, #e8e8e8);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
