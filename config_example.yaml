@@ -1,0 +1,40 @@
+# Raw Archive configuration example
+# Adapt to your own config system (Pydantic, env vars, etc.)
+
+raw_archive:
+  # Master switches — turn on indexing first, observe, then enable injection
+  auto_index_enabled: true
+  auto_inject_enabled: true
+
+  # FTS search: how many trigram candidates to pull before DS reranking
+  max_candidates: 20
+
+  # Injection: how many hits to actually inject into the user message
+  max_injected: 2
+
+  # DS reranking: minimum relevance score to keep a candidate (0-1)
+  min_relevance_score: 0.70
+
+  # Centered context: how many exchanges (turns) around the hit to read
+  context_turns_before: 5
+  context_turns_after: 5
+
+  # Indexing: max chars per message in the FTS index (controls index size)
+  max_indexed_chars: 4000
+
+  # Output: max total chars for the injected context block
+  max_context_chars: 7000
+
+  # Debug log: auto-cleanup rows older than this
+  debug_retention_days: 7
+
+  # Bump this when you change DS prompts (for debug tracing)
+  prompt_version: "raw-archive-v1"
+
+# SLM (small language model) used for routing and summarization
+# Any cheap, fast model works: DeepSeek V4, GPT-4o-mini, Haiku, etc.
+slm:
+  base_url: "https://api.deepseek.com"
+  api_key: "${DEEPSEEK_API_KEY}"
+  model: "deepseek-chat"
+  timeout_seconds: 30

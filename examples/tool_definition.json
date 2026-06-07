@@ -1,0 +1,25 @@
+{
+  "type": "function",
+  "function": {
+    "name": "raw_archive_search",
+    "description": "Search exact historical chat text only when the user asks for original wording, chat records, or what was said before. Use this only if automatic historical archive context is absent or insufficient. Do not use it for general preferences, relationship background, or scenario continuity; use your long-term memory tool for that instead.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Required. Historical phrase, event keywords, names, or distinctive wording to search for."
+        },
+        "max_results": {
+          "type": "integer",
+          "description": "Optional. Max archive hits to return. Default 2, maximum 5."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Optional. Why you need this historical text; used for debug only."
+        }
+      },
+      "required": ["query"]
+    }
+  }
+}
